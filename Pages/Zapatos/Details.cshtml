@@ -1,0 +1,32 @@
+@page "{id:int}"
+@model ZapatosApp.Pages.Zapatos.DetailsModel
+@{
+    ViewData["Title"] = "Detalles Zapato";
+}
+<h1>Detalles</h1>
+
+<div>
+    <h4>Zapato</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Id</dt>
+        <dd class="col-sm-10">@Model.Zapato.Id</dd>
+
+        <dt class="col-sm-2">Marca</dt>
+        <dd class="col-sm-10">@Model.Zapato.Marca</dd>
+
+        <dt class="col-sm-2">Modelo</dt>
+        <dd class="col-sm-10">@Model.Zapato.Modelo</dd>
+
+        <dt class="col-sm-2">Talla</dt>
+        <dd class="col-sm-10">@Model.Zapato.Talla</dd>
+
+        <dt class="col-sm-2">Precio</dt>
+        <dd class="col-sm-10">@Model.Zapato.Precio.ToString("C")</dd>
+
+        <dt class="col-sm-2">Categoría</dt>
+        <dd class="col-sm-10">@Model.Zapato.Categoria?.Nombre</dd>
+    </dl>
+</div>
+
+<a asp-page="Index" class="btn btn-secondary">Volver</a>

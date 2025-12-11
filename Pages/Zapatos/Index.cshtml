@@ -1,0 +1,42 @@
+@page
+@model ZapatosApp.Pages.Zapatos.IndexModel
+@{
+    ViewData["Title"] = "Zapatos";
+}
+<h1>Zapatos</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="Create">Crear Zapato</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Talla</th>
+            <th>Precio</th>
+            <th>Categoría</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Zapatos)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Marca</td>
+            <td>@item.Modelo</td>
+            <td>@item.Talla</td>
+            <td>@item.Precio.ToString("C")</td>
+            <td>@item.Categoria?.Nombre</td>
+            <td>
+                <a class="btn btn-sm btn-secondary" asp-page="Edit" asp-route-id="@item.Id">Editar</a>
+                <a class="btn btn-sm btn-info" asp-page="Details" asp-route-id="@item.Id">Detalles</a>
+                <a class="btn btn-sm btn-danger" asp-page="Delete" asp-route-id="@item.Id">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

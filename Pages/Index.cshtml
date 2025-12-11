@@ -1,0 +1,12 @@
+﻿@page
+@model ZapatosApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+<h2>Bienvenido a ZapatosApp</h2>
+<p>Proyecto CRUD con Razor Pages, EF Core y SQLite.</p>
+
+<div>
+    <a asp-page="/Zapatos/Index" class="btn btn-primary">Gestionar Zapatos</a>
+    <a asp-page="/Categorias/Index" class="btn btn-secondary">Gestionar Categorías</a>
+</div>

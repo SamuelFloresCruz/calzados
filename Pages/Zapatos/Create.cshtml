@@ -1,0 +1,45 @@
+@page
+@model ZapatosApp.Pages.Zapatos.CreateModel
+@{
+    ViewData["Title"] = "Crear Zapato";
+}
+<h1>Crear Zapato</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Zapato.Marca" class="form-label"></label>
+        <input asp-for="Zapato.Marca" class="form-control" />
+        <span asp-validation-for="Zapato.Marca" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Zapato.Modelo" class="form-label"></label>
+        <input asp-for="Zapato.Modelo" class="form-control" />
+        <span asp-validation-for="Zapato.Modelo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Zapato.Talla" class="form-label"></label>
+        <input asp-for="Zapato.Talla" class="form-control" type="number" />
+        <span asp-validation-for="Zapato.Talla" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Zapato.Precio" class="form-label"></label>
+        <input asp-for="Zapato.Precio" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Zapato.Precio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Zapato.CategoriaId" class="form-label"></label>
+        <select asp-for="Zapato.CategoriaId" class="form-control" asp-items="Model.CategoriasSelect"></select>
+        <span asp-validation-for="Zapato.CategoriaId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-page="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
